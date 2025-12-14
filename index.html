@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир футбола</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            padding: 0.8rem 0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .section {
+            padding: 60px 0;
+            background-color: white;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            position: relative;
+            padding: 0 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #3498db;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .section-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .section-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 0 20px;
+        }
+
+        .section-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .section-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .section-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+            line-height: 1.7;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            padding: 0 15px;
+        }
+
+        .team-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-logo {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+        }
+
+        .team-logo i {
+            font-size: 4rem;
+            color: #2c3e50;
+        }
+
+        .team-info {
+            padding: 25px;
+        }
+
+        .team-name {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .team-info p {
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            padding: 0 15px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px 25px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 8px;
+            min-width: 180px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            padding: 0 15px;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .option {
+            padding: 18px 20px;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            background-color: #f0f8ff;
+        }
+
+        .option.correct {
+            border-color: #2ecc71;
+            background-color: #d5f4e6;
+        }
+
+        .option.incorrect {
+            border-color: #e74c3c;
+            background-color: #fadbd8;
+        }
+
+        .quiz-result {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .section-text h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            padding: 0 5px;
+        }
+
+        .section-text p:last-child {
+            margin-bottom: 25px;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .footer-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-content p {
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            padding: 0 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #3498db;
+        }
+
+        .active {
+            background-color: #3498db;
+            color: white;
+        }
+
+        /* Отступы для текста внутри контейнеров */
+        .main-container {
+            padding: 20px 0;
+        }
+
+        /* Улучшенные отступы для мобильных устройств */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+                padding: 0 15px;
+            }
+            
+            .tagline {
+                padding: 0 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                padding: 0 10px;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 12px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+                padding: 0 20px;
+            }
+            
+            .section-content {
+                flex-direction: column;
+                padding: 0 10px;
+            }
+            
+            .section-text, .section-image {
+                padding: 0 15px;
+                width: 100%;
+            }
+            
+            .section-title {
+                padding: 0 25px;
+                font-size: 1.9rem;
+            }
+            
+            .team-info {
+                padding: 20px;
+            }
+            
+            .quiz-container {
+                padding: 30px 20px;
+                margin: 0 15px;
+            }
+            
+            .question, .options {
+                padding: 0 5px;
+            }
+            
+            button {
+                width: calc(100% - 20px);
+                margin: 10px;
+            }
+            
+            .footer-content p {
+                padding: 0 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: 95%;
+                padding: 0 15px;
+            }
+            
+            .section {
+                padding: 40px 0;
+                margin: 0 10px 20px 10px;
+                width: calc(100% - 20px);
+            }
+            
+            .section-text, .section-image {
+                padding: 0 10px;
+            }
+            
+            .highlight {
+                padding: 20px;
+                margin: 20px 0;
+            }
+            
+            .teams-grid {
+                padding: 0 10px;
+            }
+            
+            .gallery {
+                padding: 0 10px;
+            }
+            
+            .footer-content p {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-futbol"></i> Мир футбола</h1>
+            <p class="tagline">Вся информация о самой популярной игре на планете</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home" class="active">Главная</a></li>
+                <li><a href="#history">История</a></li>
+                <li><a href="#teams">Команды</a></li>
+                <li><a href="#stats">Статистика</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#quiz">Викторина</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-container">
+        <section id="home" class="section">
+            <h2 class="section-title">Добро пожаловать в мир футбола</h2>
+            <div class="section-content">
+                <div class="section-text">
+                    <p>Футбол — самый популярный вид спорта в мире. В него играют более 250 миллионов человек в более чем 200 странах. Это игра, которая объединяет людей по всему миру, независимо от их возраста, национальности или социального статуса.</p>
+                    
+                    <div class="highlight">
+                        <p>Футбол объединяет людей разных культур, национальностей и возрастов. Это больше, чем просто игра — это образ жизни для миллионов болельщиков по всему миру. Эмоции, которые дарит эта игра, не сравнимы ни с чем другим.</p>
+                    </div>
+                    
+                    <p>Современный футбол был разработан в Англии в середине XIX века, но игры с мячом существовали в разных культурах на протяжении тысячелетий. Сегодня футбол стал глобальным явлением, за которым следят миллиарды людей.</p>
+                </div>
+                <div class="section-image">
+                    <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Футбольный стадион">
+                </div>
+            </div>
+        </section>
+
+        <section id="history" class="section">
+            <h2 class="section-title">История футбола</h2>
+            <div class="section-content">
+                <div class="section-image">
+                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Исторический футбол">
+                </div>
+                <div class="section-text">
+                    <p>Первые упоминания об играх с мячом, похожих на футбол, датируются II-III веками до нашей эры в Китае. Игра называлась "чжу-кэ" и была частью физической подготовки солдат.</p>
+                    
+                    <p>В средневековой Англии футбол был настолько популярен, что короли неоднократно пытались его запретить. Однако народная любовь к игре оказалась сильнее королевских указов.</p>
+                    
+                    <div class="highlight">
+                        <p>26 октября 1863 года была основана Футбольная ассоциация Англии — первая в мире организация, регулирующая игру. Эта дата считается днём рождения современного футбола. В этот день были установлены первые единые правила.</p>
+                    </div>
+                    
+                    <p>Первый официальный международный матч состоялся в 1872 году между сборными Шотландии и Англии. Матч закончился со счётом 0:0, но положил начало международным футбольным соревнованиям.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="teams" class="section">
+            <h2 class="section-title">Легендарные команды</h2>
+            <div class="teams-grid">
+                <div class="team-card">
+                    <div class="team-logo">
+                        <i class="fas fa-shield-alt" style="color: #c70101;"></i>
+                    </div>
+                    <div class="team-info">
+                        <div class="team-name">Реал Мадрид</div>
+                        <p>Самый титулованный клуб в истории, обладатель 14 Кубков Чемпионов. Основан в 1902 году. Домашний стадион — Сантьяго Бернабеу.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-logo">
+                        <i class="fas fa-shield-alt" style="color: #0a5ba1;"></i>
+                    </div>
+                    <div class="team-info">
+                        <div class="team-name">Барселона</div>
+                        <p>Каталонский клуб, известный своей академией "Ла Масия" и стилем "тики-така". Один из самых популярных клубов в мире.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-logo">
+                        <i class="fas fa-shield-alt" style="color: #d00027;"></i>
+                    </div>
+                    <div class="team-info">
+                        <div class="team-name">Ливерпуль</div>
+                        <p>Английский клуб с богатой историей, 6-кратный победитель Лиги Чемпионов. Известен своей легендарной командой 80-х годов.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-logo">
+                        <i class="fas fa-shield-alt" style="color: #9C824A;"></i>
+                    </div>
+                    <div class="team-info">
+                        <div class="team-name">Бавария Мюнхен</div>
+                        <p>Самый успешный немецкий клуб, многократный победитель Бундеслиги и Лиги Чемпионов. Доминирует в немецком футболе десятилетиями.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="section">
+            <h2 class="section-title">Футбольная статистика</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number" id="worldCups">4</div>
+                    <div class="stat-label">Чемпионата мира выиграла Бразилия</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="players">250M+</div>
+                    <div class="stat-label">Футболистов в мире</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="goals">805</div>
+                    <div class="stat-label">Голов забил Пеле</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="attendance">113,850</div>
+                    <div class="stat-label">Рекорд посещаемости матча</div>
+                </div>
+            </div>
+            <div class="section-content" style="margin-top: 40px;">
+                <div class="section-text">
+                    <h3>Интересные факты</h3>
+                    <p>Футбольный матч длится 90 минут, но мяч находится в игре в среднем только 60 минут. Остальное время уходит на остановки, вбрасывания и прочее.</p>
+                    <p>Самый быстрый гол в истории был забит за 2 секунды после начала матча. Этот рекорд принадлежит игроку Рикардо Оливейра.</p>
+                    <p>Сборная Бразилии — единственная команда, участвовавшая во всех чемпионатах мира. Это демонстрирует их стабильно высокий уровень на протяжении десятилетий.</p>
+                    <button id="changeStats">Обновить статистику</button>
+                </div>
+                <div class="section-image">
+                    <img src="https://images.unsplash.com/photo-1598880940080-ff9a29891b85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Футбольная статистика">
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section">
+            <h2 class="section-title">Футбольная галерея</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f1bddc08cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Футбольный мяч">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Болельщики">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Стадион">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1577223625818-75bc1f2ac0e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Гол">
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="section">
+            <h2 class="section-title">Футбольная викторина</h2>
+            <div class="quiz-container">
+                <div class="question" id="question">Кто является лучшим бомбардиром в истории чемпионатов мира?</div>
+                <div class="options">
+                    <div class="option" data-correct="false">Пеле — легендарный бразильский футболист, трёхкратный чемпион мира</div>
+                    <div class="option" data-correct="true">Мирослав Клозе — немецкий нападающий, забивший 16 голов на чемпионатах мира</div>
+                    <div class="option" data-correct="false">Криштиану Роналду — португальская суперзвезда, один из лучших игроков современности</div>
+                    <div class="option" data-correct="false">Диего Марадона — аргентинский гений, чемпион мира 1986 года</div>
+                </div>
+                <button id="submitQuiz">Проверить ответ</button>
+                <div class="quiz-result" id="quizResult"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>Мир футбола</h3>
+                <p>© 2023 Все права защищены. Сайт создан для любителей футбола. Здесь вы найдете самую интересную информацию о самой популярной игре в мире.</p>
+                <p>Футбол — это не просто спорт, это философия, объединяющая миллионы людей по всей планете.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Навигация
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Удаляем активный класс у всех ссылок
+                document.querySelectorAll('nav a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Добавляем активный класс к текущей ссылке
+                this.classList.add('active');
+                
+                // Плавная прокрутка к разделу
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Обновление статистики
+        document.getElementById('changeStats').addEventListener('click', function() {
+            // Изменяем статистику на случайные значения
+            document.getElementById('worldCups').textContent = Math.floor(Math.random() * 2) + 3;
+            document.getElementById('players').textContent = Math.floor(Math.random() * 50) + 240 + 'M+';
+            document.getElementById('goals').textContent = Math.floor(Math.random() * 100) + 750;
+            document.getElementById('attendance').textContent = Math.floor(Math.random() * 10000) + 110000;
+            
+            // Визуальный эффект
+            this.textContent = 'Статистика обновлена!';
+            this.style.backgroundColor = '#2ecc71';
+            
+            setTimeout(() => {
+                this.textContent = 'Обновить статистику';
+                this.style.backgroundColor = '#3498db';
+            }, 1500);
+        });
+
+        // Викторина
+        document.getElementById('submitQuiz').addEventListener('click', function() {
+            const selectedOption = document.querySelector('.option:hover');
+            if (!selectedOption) {
+                alert('Пожалуйста, выберите вариант ответа!');
+                return;
+            }
+            
+            const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+            const resultElement = document.getElementById('quizResult');
+            
+            // Сброс предыдущих результатов
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            // Подсветка правильного и неправильного ответов
+            document.querySelectorAll('.option').forEach(option => {
+                if (option.getAttribute('data-correct') === 'true') {
+                    option.classList.add('correct');
+                } else if (option === selectedOption) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            // Показ результата
+            if (isCorrect) {
+                resultElement.textContent = 'Правильно! Вы знаток футбола! Мирослав Клозе забил 16 голов на чемпионатах мира и является лучшим бомбардиром в истории турнира.';
+                resultElement.style.backgroundColor = '#2ecc71';
+                resultElement.style.color = 'white';
+            } else {
+                resultElement.textContent = 'Неверно! Правильный ответ: Мирослав Клозе. Он забил 16 голов на чемпионатах мира и является лучшим бомбардиром в истории турнира. Попробуйте еще раз!';
+                resultElement.style.backgroundColor = '#e74c3c';
+                resultElement.style.color = 'white';
+            }
+            
+            resultElement.classList.add('show');
+            
+            // Прокрутка к результату
+            resultElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Подсветка выбранного варианта в викторине
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.option').forEach(item => {
+                    item.style.backgroundColor = 'white';
+                    item.style.borderColor = '#e0e0e0';
+                });
+                
+                this.style.backgroundColor = '#f0f8ff';
+                this.style.borderColor = '#3498db';
+            });
+        });
+
+        // Изменение цвета заголовка при скролле
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'linear-gradient(to right, #162a4e, #1e3c72)';
+            } else {
+                header.style.background = 'linear-gradient(to right, #1e3c72, #2a5298)';
+            }
+        });
+
+        // Анимация статистики при загрузке
+        window.addEventListener('load', function() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const originalText = stat.textContent;
+                stat.textContent = '0';
+                
+                let counter = 0;
+                const target = isNaN(originalText) ? 100 : parseInt(originalText.replace(/[^0-9]/g, ''));
+                const increment = target / 50;
+                
+                const updateCounter = () => {
+                    if (counter < target) {
+                        counter += increment;
+                        stat.textContent = isNaN(originalText) ? Math.floor(counter) + 'M+' : Math.floor(counter);
+                        setTimeout(updateCounter, 30);
+                    } else {
+                        stat.textContent = originalText;
+                    }
+                };
+                
+                updateCounter();
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
